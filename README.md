@@ -125,22 +125,3 @@ The rows left are grouped into one AX record per **`FTGrpRequestNo` + `VENDOR_PO
 [`docs/DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md) — a flow diagram of a run, handover notes and open points, the licence plate check, running on a server, every setting, field mapping, duplicate protection, Telegram setup, the speed-up story with measurements, AX automation traps, troubleshooting.
 
 <sub>Kept local and never shared: <code>.env</code> (database password, Telegram bot token) and <code>Data\Log\</code> (the duplicate-protection log). A copy of this folder without them will not run and will not know which requests already exist in AX.</sub>
-
-## Example Question ⚠️ ⚠️ ⚠️
-
-ok so lets be clear so if we run the code to day it will check for update date = today then it will took those record to create in ax by Grop + PO right?
-
-Ans: Yes. If you run it today:
-
-1. Query: it pulls every group that has at least one row with FDUpdDate = today **and** FBStatePicked = 1. From those groups it takes only the rows with FBStatePicked = 1 (also picked rows updated on other days); rows with FBStatePicked NULL are left out. Rows with FBStateIntefaceAX = 1 (already in AX) are always left out, row by row, and the row updated today must be one that is not in AX yet.
-2. Grouping: it makes one AX record per FTGrpRequestNo + VENDOR_PO, so a group with 2 POs becomes 2 records.
-3. Skips before creating:
-   - pairs already in the created_groups\*.csv logs (created on an earlier run)
-   - pairs with more than one To site or no job numbers (these get a warning)
-4. Create: it creates whatever is left in AX
-
-Example: group 91GRQ-2610-00413 is updated today, but 1 row has FBStatePicked NULL → the group is created from its picked rows, and that row's job and plate are not in the AX record.
-
-⚠️ That row is **not** added later: once the group + PO is in the created_groups log, a later run skips it, even after the row is picked. Add it in AX by hand.
-
-Example (2026-11-17): group 91GRQ-2611-00450 / PO 91HN26PLD090600 has 3 rows; 1 has FBStateIntefaceAX = 1 (sent to AX on 2026-11-16), 2 are picked, updated today and still 0 → the record is created from those 2 rows only (job NI2611652, 2 plates). The plate already in AX is not in the compare list, so it no longer gives the `not in AX` warning.

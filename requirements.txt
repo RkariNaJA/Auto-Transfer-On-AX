@@ -1,0 +1,20 @@
+# Windows GUI automation (Application, Desktop)
+pywinauto==0.6.9
+
+# Clipboard (win32clipboard) - pastes the job list into the AX dropdown filter
+pywin32==311
+
+# Mouse/keyboard automation
+pyautogui==0.9.54
+
+# Excel read/write (.xlsx) - only used by the legacy main.py
+openpyxl==3.1.5
+
+# SQL Server access (needs "ODBC Driver 17 for SQL Server" installed)
+pyodbc==5.3.0
+
+# Loads DB credentials and settings from .env
+python-dotenv==1.0.1
+
+# Screen capture (PIL.ImageGrab) - only used by the legacy main.py
+Pillow==12.2.0

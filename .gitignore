@@ -1,0 +1,23 @@
+# Secrets and local settings - never commit (copy .env.example instead)
+.env
+.env.*
+!.env.example
+
+# Run logs, duplicate-protection log, Telegram state (real business data)
+Data/Log/
+# Test workbooks with real PO / job data
+Data/Test Manual/
+
+# Screenshots the bot saves (saved_<PO>.png, step*.png)
+/*.png
+Version/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local tool state
+.claude/
+.claude-flow/
